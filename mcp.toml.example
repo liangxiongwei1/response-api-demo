@@ -1,0 +1,24 @@
+# Example MCP server configuration for ragent.
+#
+# Copy this to ~/.ragent/mcp.toml (or point to it with `ragent chat --mcp-config`)
+# and every agent gets those tools automatically.
+#
+# Only stdio transport is supported for now. Each [[servers]] table adds one
+# MCP server. Required fields: name, command. All others are optional.
+
+[[servers]]
+name = "filesystem"
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-filesystem", "/tmp/sandbox"]
+
+# --- Full field reference (optional) ---
+#
+# [[servers]]
+# name = "example"
+# command = "python"
+# args = ["-m", "some_mcp_server"]
+# env = { API_KEY = "xxx" }              # extra env vars for the server process
+# cwd = "/tmp/example"                   # working directory
+# enabled = true                         # false = skip loading this server
+# cache_tools = true                     # cache the tools list per SDK
+# connect_timeout_seconds = 60.0         # bump if first `npx` download is slow
